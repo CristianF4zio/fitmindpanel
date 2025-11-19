@@ -1,0 +1,71 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="credit card icon"></i>
+        Pagos
+      </h1>
+      <p class="page-subtitle">Administra todos los pagos</p>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatData()"
+      [searchable]="true"
+      searchPlaceholder="Buscar por usuario, ID transacción..."
+      [selectable]="false"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showPaymentModal" (click)="closeModal()">
+  <div class="ui modal active" (click)="$event.stopPropagation()">
+    <i class="close icon" (click)="closeModal()"></i>
+    <div class="header">
+      <i class="credit card icon"></i>
+      Información de Pago
+    </div>
+    <div class="content" *ngIf="selectedPayment">
+      <div class="ui two column grid">
+        <div class="column">
+          <div class="field">
+            <label>Usuario</label>
+            <p><strong>{{ selectedPayment.user }}</strong></p>
+          </div>
+          <div class="field">
+            <label>Monto</label>
+            <p><strong>${{ selectedPayment.amount }}</strong></p>
+          </div>
+          <div class="field">
+            <label>Método de Pago</label>
+            <p>{{ selectedPayment.method }}</p>
+          </div>
+        </div>
+        <div class="column">
+          <div class="field">
+            <label>Estado</label>
+            <span class="status-badge" [class]="getStatusColor(selectedPayment.status)">
+              {{ getStatusLabel(selectedPayment.status) }}
+            </span>
+          </div>
+          <div class="field">
+            <label>Fecha</label>
+            <p>{{ selectedPayment.date }}</p>
+          </div>
+          <div class="field">
+            <label>ID de Transacción</label>
+            <p><code>{{ selectedPayment.transactionId }}</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="ui button" (click)="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>

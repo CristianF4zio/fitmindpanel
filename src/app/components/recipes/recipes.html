@@ -1,0 +1,237 @@
+<!-- Vista Lista de Recetas -->
+<div class="content-wrapper" *ngIf="viewMode === 'list'">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="utensils icon"></i>
+        Recetas
+      </h1>
+      <p class="page-subtitle">Administra todas las recetas</p>
+    </div>
+    <button class="ui primary button" (click)="createRecipe()">
+      <i class="plus icon"></i>
+      Nueva Receta
+    </button>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatData()"
+      [searchable]="true"
+      searchPlaceholder="Buscar por nombre, categoría..."
+      [selectable]="false"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<!-- Vista Detalle de Receta -->
+<div class="content-wrapper" *ngIf="viewMode === 'detail' && currentRecipe">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ currentRecipe.name }}</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <div class="recipe-info">
+      <p class="recipe-description">{{ currentRecipe.description }}</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="utensils icon"></i>
+          <strong>Categoría:</strong> {{ currentRecipe.category }}
+        </div>
+        <div class="info-item">
+          <i class="fire icon"></i>
+          <strong>Calorías:</strong> {{ currentRecipe.calories }} cal
+        </div>
+        <div class="info-item">
+          <i class="users icon"></i>
+          <strong>Porciones:</strong> {{ currentRecipe.servings }}
+        </div>
+        <div class="info-item">
+          <i class="clock icon"></i>
+          <strong>Tiempo:</strong> {{ currentRecipe.time }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Ingredientes</h3>
+    <ul class="ingredients-list">
+      <li *ngFor="let ingredient of currentRecipe.ingredients">{{ ingredient }}</li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Instrucciones</h3>
+    <ol class="instructions-list">
+      <li *ngFor="let instruction of currentRecipe.instructions">{{ instruction }}</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Vista Crear Receta -->
+<div class="content-wrapper" *ngIf="viewMode === 'create' && currentRecipe">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Nueva Receta</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Cancelar
+      </button>
+      <button class="ui primary button" (click)="saveNewRecipe()">
+        <i class="save icon"></i>
+        Guardar Receta
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Receta</label>
+        <input type="text" [(ngModel)]="currentRecipe.name" name="name" placeholder="Ej: Ensalada César">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentRecipe.description" name="description" rows="3" placeholder="Describe la receta..."></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Categoría</label>
+          <input type="text" [(ngModel)]="currentRecipe.category" name="category" placeholder="Ej: Ensaladas">
+        </div>
+        <div class="field">
+          <label>Calorías</label>
+          <input type="number" [(ngModel)]="currentRecipe.calories" name="calories" placeholder="0">
+        </div>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Porciones</label>
+          <input type="number" [(ngModel)]="currentRecipe.servings" name="servings" placeholder="1" min="1">
+        </div>
+        <div class="field">
+          <label>Tiempo de Preparación</label>
+          <input type="text" [(ngModel)]="currentRecipe.time" name="time" placeholder="Ej: 45 min">
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Ingredientes</h3>
+    </div>
+    <div class="add-item-form">
+      <div class="ui action input">
+        <input type="text" [(ngModel)]="newIngredient" placeholder="Agregar ingrediente..." (keyup.enter)="addIngredient()">
+      </div>
+    </div>
+    <ul class="ingredients-list" *ngIf="currentRecipe.ingredients && currentRecipe.ingredients.length > 0">
+      <li *ngFor="let ingredient of currentRecipe.ingredients; let i = index">
+        <span>{{ ingredient }}</span>
+        <button type="button" class="ui icon button red" (click)="removeIngredient(i)">
+          <i class="trash icon"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Instrucciones</h3>
+    </div>
+    <div class="add-item-form">
+      <div class="ui action input">
+        <input type="text" [(ngModel)]="newInstruction" placeholder="Agregar instrucción..." (keyup.enter)="addInstruction()">
+      </div>
+    </div>
+    <ol class="instructions-list" *ngIf="currentRecipe.instructions && currentRecipe.instructions.length > 0">
+      <li *ngFor="let instruction of currentRecipe.instructions; let i = index">
+        <span>{{ instruction }}</span>
+        <button type="button" class="ui icon button red" (click)="removeInstruction(i)">
+          <i class="trash icon"></i>
+        </button>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<div class="content-wrapper" *ngIf="viewMode === 'edit' && currentRecipe">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Editar: {{ currentRecipe.name }}</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+      <button class="ui primary button" (click)="saveRecipe()">
+        <i class="save icon"></i>
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Receta</label>
+        <input type="text" [(ngModel)]="currentRecipe.name" name="name">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentRecipe.description" name="description" rows="3"></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Categoría</label>
+          <input type="text" [(ngModel)]="currentRecipe.category" name="category">
+        </div>
+        <div class="field">
+          <label>Calorías</label>
+          <input type="number" [(ngModel)]="currentRecipe.calories" name="calories">
+        </div>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Porciones</label>
+          <input type="number" [(ngModel)]="currentRecipe.servings" name="servings">
+        </div>
+        <div class="field">
+          <label>Tiempo de Preparación</label>
+          <input type="text" [(ngModel)]="currentRecipe.time" name="time" placeholder="Ej: 45 min">
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Ingredientes</h3>
+    <ul class="ingredients-list">
+      <li *ngFor="let ingredient of currentRecipe.ingredients">{{ ingredient }}</li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Instrucciones</h3>
+    <ol class="instructions-list">
+      <li *ngFor="let instruction of currentRecipe.instructions">{{ instruction }}</li>
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,188 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        <i class="users icon"></i>
+        Gestión de Usuarios
+      </h1>
+      <p class="page-subtitle">Administra todos los usuarios del sistema</p>
+    </div>
+    <div class="header-actions">
+      
+      <button class="ui primary button" routerLink="/create-user">
+        <i class="user plus icon"></i>
+        Nuevo Usuario
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatUserData(users)"
+      [searchable]="true"
+      searchPlaceholder="Buscar por nombre, email..."
+      [selectable]="false"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions"
+      (rowClick)="onRowClick($event)">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showUserModal" (click)="closeUserModal()">
+  <div class="ui modal active" (click)="$event.stopPropagation()">
+    <i class="close icon" (click)="closeUserModal()"></i>
+    <div class="header">
+      <i class="user icon"></i>
+      Información de Usuario
+    </div>
+    <div class="content" *ngIf="selectedUser">
+      <div class="ui two column grid">
+        <div class="column">
+          <div class="field">
+            <label>Nombre Completo</label>
+            <p>{{ selectedUser.name }}</p>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <p>{{ selectedUser.email }}</p>
+          </div>
+          <div class="field">
+            <label>Teléfono</label>
+            <p>{{ selectedUser.phone }}</p>
+          </div>
+        </div>
+        <div class="column">
+          <div class="field">
+            <label>Rol</label>
+            <div class="ui label" [class]="selectedUser.roleColor">
+              {{ selectedUser.role }}
+            </div>
+          </div>
+          <div class="field">
+            <label>Estado</label>
+            <div class="status-badge" [class]="selectedUser.statusColor">
+              {{ selectedUser.status }}
+            </div>
+          </div>
+          <div class="field">
+            <label>Asignar Entrenador</label>
+            <select class="ui dropdown fluid" [(ngModel)]="selectedTrainer">
+              <option value="">Seleccione un entrenador</option>
+              <option value="Entrenador 1">Entrenador 1</option>
+              <option value="Entrenador 2">Entrenador 2</option>
+              <option value="Entrenador 3">Entrenador 3</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="ui primary button fluid" (click)="assignTrainer(selectedUser!)">
+        <i class="user plus icon"></i>
+        Asignar Entrenador
+      </button>
+    </div>
+    <div class="actions">
+      <button class="ui button" (click)="closeUserModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+  <div class="ui modal active" (click)="$event.stopPropagation()">
+    <i class="close icon" (click)="closeEditModal()"></i>
+    <div class="header">
+      <i class="pencil icon"></i>
+      Editar Usuario
+    </div>
+    <div class="content" *ngIf="editingUser">
+      <form class="ui form">
+        <div class="two fields">
+          <div class="field">
+            <label>Nombre Completo</label>
+            <input type="text" [(ngModel)]="editingUser.name" name="name" placeholder="Nombre completo">
+          </div>
+          <div class="field">
+            <label>Subtítulo</label>
+            <input type="text" [(ngModel)]="editingUser.subtitle" name="subtitle" placeholder="Ej: Usuario Administrador">
+          </div>
+        </div>
+        <div class="two fields">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" [(ngModel)]="editingUser.email" name="email" placeholder="usuario@example.com">
+          </div>
+          <div class="field">
+            <label>Teléfono</label>
+            <input type="text" [(ngModel)]="editingUser.phone" name="phone" placeholder="+1-555-0101">
+          </div>
+        </div>
+        <div class="two fields">
+          <div class="field">
+            <label>Rol</label>
+            <select class="ui dropdown fluid" [(ngModel)]="editingUser.role" name="role" (ngModelChange)="updateRoleColor(editingUser)">
+              <option value="Administrador">Administrador</option>
+              <option value="Gerente">Gerente</option>
+              <option value="Empleado">Empleado</option>
+              <option value="Entrenador">Entrenador</option>
+              <option value="Supervisor">Supervisor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estado</label>
+            <select class="ui dropdown fluid" [(ngModel)]="editingUser.status" name="status" (ngModelChange)="updateStatusColor(editingUser)">
+              <option value="Activo">Activo</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Suspendido">Suspendido</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="actions">
+      <button class="ui button" (click)="closeEditModal()">Cancelar</button>
+      <button class="ui primary button" (click)="saveUserChanges()">
+        <i class="save icon"></i>
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="user-detail-overlay" *ngIf="showUserDetail" (click)="closeUserDetail()">
+  <div class="user-detail-panel" *ngIf="selectedUser" (click)="$event.stopPropagation()">
+    <div class="detail-header">
+      <h2>{{ selectedUser.name }}</h2>
+      <button class="ui icon button" (click)="closeUserDetail()">
+        <i class="close icon"></i>
+      </button>
+    </div>
+    <div class="detail-content">
+      <div class="detail-section">
+        <h3>Información Personal</h3>
+        <div class="ui two column grid">
+          <div class="column">
+            <p><strong>Nombre:</strong> {{ selectedUser.name }}</p>
+            <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+            <p><strong>Teléfono:</strong> {{ selectedUser.phone }}</p>
+          </div>
+          <div class="column">
+            <p><strong>Rol:</strong> <span class="ui label" [class]="selectedUser.roleColor">{{ selectedUser.role }}</span></p>
+            <p><strong>Estado:</strong> <span class="status-badge" [class]="selectedUser.statusColor">{{ selectedUser.status }}</span></p>
+            <p><strong>Tipo:</strong> {{ selectedUser.subtitle }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h3>Actividad</h3>
+        <p>Información de actividad del usuario...</p>
+      </div>
+      <div class="detail-section">
+        <h3>Historial</h3>
+        <p>Historial de acciones del usuario...</p>
+      </div>
+    </div>
+  </div>
+</div>

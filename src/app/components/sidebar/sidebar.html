@@ -1,0 +1,30 @@
+<div class="sidebar" [ngClass]="{'mobile-open': isMobileOpen}">
+  <div class="sidebar-header">
+    <h2 class="sidebar-title">
+      <i class="brain icon"></i>
+      FIT MIND
+    </h2>
+    <div class="sidebar-user">
+      <i class="user icon"></i>
+      <span>{{ userEmail }}</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div 
+      *ngFor="let item of menuItems" 
+      class="nav-item"
+      [class.active]="activeMenu === item.id"
+      (click)="selectMenu(item.id, item.route)">
+      <i class="{{ item.icon }} icon"></i>
+      <span>{{ item.label }}</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <i class="sign out icon"></i>
+      <span>Cerrar Sesión</span>
+    </button>
+  </div>
+</div>

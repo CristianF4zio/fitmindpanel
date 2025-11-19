@@ -1,0 +1,115 @@
+<div class="dynamic-table-container">
+  <!-- Barra de búsqueda -->
+  <div class="table-header" *ngIf="searchable">
+    <div class="ui icon input">
+      <input 
+        type="text" 
+        [placeholder]="searchPlaceholder"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()">
+      <i class="search icon"></i>
+    </div>
+  </div>
+
+  <div class="table-wrapper" *ngIf="!loading">
+    <table class="ui celled table">
+      <thead>
+        <tr>
+          <th *ngIf="selectable" style="width: 50px;">
+            <input 
+              type="checkbox" 
+              [checked]="selectAll"
+              (change)="onSelectAll($event)"
+              style="cursor: pointer;">
+          </th>
+          <th *ngFor="let column of columns" 
+              [style.width]="column.width"
+              [style.text-align]="column.align || 'left'"
+              [class.sortable]="column.sortable"
+              (click)="onSort(column)"
+              [class.active]="sortColumn === column.key">
+            <div class="column-header">
+              <span>{{ column.label }}</span>
+              <i *ngIf="column.sortable" 
+                 class="{{ getSortIcon(column) }} icon"></i>
+            </div>
+          </th>
+          <th *ngIf="actions.length > 0" style="width: 120px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="paginatedData.length === 0" class="empty-row">
+          <td [attr.colspan]="columns.length + (selectable ? 1 : 0) + (actions.length > 0 ? 1 : 0)">
+            <div class="empty-message">
+              <i class="inbox icon"></i>
+              <p>{{ emptyMessage }}</p>
+            </div>
+          </td>
+        </tr>
+        <tr *ngFor="let row of paginatedData" 
+            (click)="onRowClick(row)"
+            [class.selected]="isRowSelected(row)"
+            class="table-row">
+          <td *ngIf="selectable" (click)="$event.stopPropagation()">
+            <input 
+              type="checkbox" 
+              [checked]="isRowSelected(row)"
+              (click)="onRowSelect(row, $event)"
+              (change)="$event.stopPropagation()"
+              style="cursor: pointer;">
+          </td>
+          <td *ngFor="let column of columns" 
+              [style.text-align]="column.align || 'left'">
+            {{ getValue(row, column.key) }}
+          </td>
+          <td *ngIf="actions.length > 0" (click)="$event.stopPropagation()">
+            <div class="action-buttons">
+              <button *ngFor="let action of actions"
+                      class="ui icon button"
+                      [class]="action.class || ''"
+                      [title]="action.label"
+                      (click)="action.handler(row); $event.stopPropagation()">
+                <i class="{{ action.icon }} icon"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-wrapper" *ngIf="loading">
+    <div class="ui active centered inline loader"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <!-- Paginación -->
+  <div class="table-pagination" *ngIf="showPagination && totalPages > 1">
+    <div class="pagination-info">
+      Mostrando {{ currentPageStart }} - 
+      {{ getCurrentPageEnd() }} de 
+      {{ filteredData.length }} resultados
+    </div>
+    <div class="pagination-controls">
+      <button class="ui icon button" 
+              [disabled]="currentPage === 1"
+              (click)="previousPage()">
+        <i class="chevron left icon"></i>
+      </button>
+      
+      <button *ngFor="let page of getPageNumbers()"
+              class="ui button"
+              [class.active]="page === currentPage"
+              (click)="goToPage(page)">
+        {{ page }}
+      </button>
+      
+      <button class="ui icon button" 
+              [disabled]="currentPage === totalPages"
+              (click)="nextPage()">
+        <i class="chevron right icon"></i>
+      </button>
+    </div>
+  </div>
+</div>

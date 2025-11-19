@@ -1,0 +1,99 @@
+<!-- Vista Lista de Artículos -->
+<div class="content-wrapper" *ngIf="viewMode === 'list'">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-wrapper">
+        <h1 class="page-title">
+          <i class="newspaper icon"></i>
+          Artículos
+        </h1>
+        <p class="page-subtitle">Administra todos los artículos</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="publishSelected()" [disabled]="!hasSelectedArticles">
+        <i class="check icon"></i>
+        Publicar Seleccionados
+      </button>
+      <button class="ui button" (click)="unpublishSelected()" [disabled]="!hasSelectedArticles">
+        <i class="ban icon"></i>
+        Dar de Baja
+      </button>
+      <button class="ui primary button" (click)="createArticle()">
+        <i class="plus icon"></i>
+        Crear Artículo
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatData()"
+      [searchable]="true"
+      searchPlaceholder="Buscar por título, categoría..."
+      [selectable]="true"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions"
+      (selectionChange)="onSelectionChange($event)">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<div class="content-wrapper" *ngIf="(viewMode === 'create' || viewMode === 'edit') && currentArticle">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        {{ isNewArticle ? 'Crear Nuevo Artículo' : 'Editar: ' + currentArticle.title }}
+      </h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        {{ isNewArticle ? 'Cancelar' : 'Volver' }}
+      </button>
+      <button class="ui primary button" (click)="saveArticle()">
+        <i class="save icon"></i>
+        {{ isNewArticle ? 'Crear Artículo' : 'Guardar Cambios' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Título del Artículo</label>
+        <input type="text" [(ngModel)]="currentArticle.title" name="title" placeholder="Título del artículo">
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Categoría</label>
+          <select class="ui dropdown" [(ngModel)]="currentArticle.category" name="category">
+            <option value="">Seleccione una categoría</option>
+            <option value="Salud">Salud</option>
+            <option value="Fitness">Fitness</option>
+            <option value="Nutrición">Nutrición</option>
+            <option value="Ejercicio">Ejercicio</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Estado</label>
+          <select class="ui dropdown" [(ngModel)]="currentArticle.status" name="status">
+            <option value="draft">Borrador</option>
+            <option value="published">Publicado</option>
+            <option value="archived">Archivado</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentArticle.description" name="description" rows="2" placeholder="Breve descripción del artículo"></textarea>
+      </div>
+      <div class="field">
+        <label>Contenido</label>
+        <textarea [(ngModel)]="currentArticle.content" name="content" rows="10" placeholder="Contenido completo del artículo"></textarea>
+      </div>
+    </form>
+  </div>
+</div>

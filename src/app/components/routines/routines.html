@@ -1,0 +1,326 @@
+<!-- Vista Lista de Rutinas -->
+<div class="content-wrapper" *ngIf="viewMode === 'list'">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-wrapper">
+        <h1 class="page-title">
+          <i class="dumbbell icon"></i>
+          Rutinas
+        </h1>
+        <p class="page-subtitle">Administra todas las rutinas de ejercicio</p>
+      </div>
+    </div>
+    <button class="ui primary button" (click)="createRoutine()">
+      <i class="plus icon"></i>
+      Nueva Rutina
+    </button>
+  </div>
+
+  <div class="routines-grid">
+    <div class="routine-card" *ngFor="let routine of routines" (click)="viewRoutine(routine.id)">
+      <div class="routine-header">
+        <h3>{{ routine.name }}</h3>
+        <span class="routine-badge" [class]="routine.difficulty.toLowerCase()">
+          {{ routine.difficulty }}
+        </span>
+      </div>
+      <p class="routine-description">{{ routine.description }}</p>
+      <div class="routine-footer">
+        <div class="routine-meta">
+          <span><i class="clock icon"></i> {{ routine.duration }}</span>
+          <span><i class="list icon"></i> {{ routine.exercises }} ejercicios</span>
+        </div>
+        <div class="routine-actions">
+          <button class="ui primary button" (click)="viewRoutine(routine.id); $event.stopPropagation()">
+            Ver Detalles
+          </button>
+          <button class="ui red button" (click)="deleteRoutine(routine.id); $event.stopPropagation()">
+            <i class="trash icon"></i>
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-wrapper" *ngIf="viewMode === 'detail' && currentRoutine">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        {{ currentRoutine.name }}
+      </h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+      <button class="ui primary button" (click)="editRoutine(currentRoutine.id)">
+        <i class="pencil icon"></i>
+        Editar Rutina
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <div class="routine-info">
+      <div class="info-row">
+        <strong>Descripción:</strong>
+        <p>{{ currentRoutine.description }}</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="clock icon"></i>
+          <strong>Duración:</strong> {{ currentRoutine.duration }}
+        </div>
+        <div class="info-item">
+          <i class="chart line icon"></i>
+          <strong>Dificultad:</strong>
+          <span class="routine-badge" [class]="currentRoutine.difficulty.toLowerCase()">
+            {{ currentRoutine.difficulty }}
+          </span>
+        </div>
+        <div class="info-item">
+          <i class="list icon"></i>
+          <strong>Total de Ejercicios:</strong> {{ currentRoutine.exercises }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Ejercicios</h3>
+    <div class="exercises-list">
+      <div class="exercise-item" *ngFor="let exercise of currentRoutine.exerciseList; let i = index">
+        <div class="exercise-number">{{ i + 1 }}</div>
+        <div class="exercise-content">
+          <h4>{{ exercise.name }}</h4>
+          <div class="exercise-details">
+            <span *ngIf="exercise.sets"><strong>Series:</strong> {{ exercise.sets }}</span>
+            <span *ngIf="exercise.reps"><strong>Repeticiones:</strong> {{ exercise.reps }}</span>
+            <span><strong>Peso:</strong> {{ exercise.weight || '0kg' }}</span>
+            <span *ngIf="exercise.duration"><strong>Duración:</strong> {{ exercise.duration }}</span>
+          </div>
+          <p class="exercise-notes" *ngIf="exercise.notes">{{ exercise.notes }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Vista Crear Rutina -->
+<div class="content-wrapper" *ngIf="viewMode === 'create' && currentRoutine">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Nueva Rutina</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Cancelar
+      </button>
+      <button class="ui primary button" (click)="saveNewRoutine()">
+        <i class="save icon"></i>
+        Guardar Rutina
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Rutina</label>
+        <input type="text" [(ngModel)]="currentRoutine.name" name="name" placeholder="Ej: Rutina de Fuerza">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentRoutine.description" name="description" rows="3" placeholder="Describe la rutina..."></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Duración</label>
+          <input type="text" [(ngModel)]="currentRoutine.duration" name="duration" placeholder="Ej: 60 min">
+        </div>
+        <div class="field">
+          <label>Dificultad</label>
+          <select class="ui dropdown" [(ngModel)]="currentRoutine.difficulty" name="difficulty">
+            <option value="Principiante">Principiante</option>
+            <option value="Intermedia">Intermedia</option>
+            <option value="Avanzada">Avanzada</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Ejercicios</h3>
+      <button class="ui primary button" (click)="openExerciseModal()">
+        <i class="plus icon"></i>
+        Agregar Ejercicio
+      </button>
+    </div>
+    <div class="exercises-list" *ngIf="currentRoutine.exerciseList && currentRoutine.exerciseList.length > 0">
+      <div class="exercise-item" *ngFor="let exercise of currentRoutine.exerciseList; let i = index">
+        <div class="exercise-number">{{ i + 1 }}</div>
+        <div class="exercise-content">
+          <h4>{{ exercise.name }}</h4>
+          <div class="exercise-details">
+            <span *ngIf="exercise.sets"><strong>Series:</strong> {{ exercise.sets }}</span>
+            <span *ngIf="exercise.reps"><strong>Repeticiones:</strong> {{ exercise.reps }}</span>
+            <span><strong>Peso:</strong> {{ exercise.weight || '0kg' }}</span>
+            <span *ngIf="exercise.duration"><strong>Duración:</strong> {{ exercise.duration }}</span>
+          </div>
+          <p class="exercise-notes" *ngIf="exercise.notes">{{ exercise.notes }}</p>
+        </div>
+        <div class="exercise-actions">
+          <button class="ui icon button" (click)="openExerciseModal(i)">
+            <i class="pencil icon"></i>
+          </button>
+          <button class="ui icon button red" (click)="removeExercise(i)">
+            <i class="trash icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!currentRoutine.exerciseList || currentRoutine.exerciseList.length === 0" class="empty-state">
+      <p>No hay ejercicios agregados. Haz clic en "Agregar Ejercicio" para comenzar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Ejercicio -->
+<div class="modal-overlay" *ngIf="showExerciseModal" (click)="closeExerciseModal()">
+  <div class="ui modal active" (click)="$event.stopPropagation()">
+    <i class="close icon" (click)="closeExerciseModal()"></i>
+    <div class="header">
+      <i class="dumbbell icon"></i>
+      {{ editingExerciseIndex !== null ? 'Editar Ejercicio' : 'Nuevo Ejercicio' }}
+    </div>
+    <div class="content" *ngIf="editingExercise">
+      <form class="ui form">
+        <div class="field">
+          <label>Nombre del Ejercicio</label>
+          <input type="text" [(ngModel)]="editingExercise.name" name="exerciseName" placeholder="Ej: Press de Banca" required>
+        </div>
+        <div class="two fields">
+          <div class="field">
+            <label>Series</label>
+            <input type="number" [(ngModel)]="editingExercise.sets" name="sets" placeholder="1" min="1">
+          </div>
+          <div class="field">
+            <label>Repeticiones</label>
+            <input type="text" [(ngModel)]="editingExercise.reps" name="reps" placeholder="Ej: 8-10">
+          </div>
+        </div>
+        <div class="two fields">
+          <div class="field">
+            <label>Peso</label>
+            <input type="text" [(ngModel)]="editingExercise.weight" name="weight" placeholder="Ej: 80kg">
+          </div>
+          <div class="field">
+            <label>Duración</label>
+            <input type="text" [(ngModel)]="editingExercise.duration" name="duration" placeholder="Ej: 10 min">
+          </div>
+        </div>
+        <div class="field">
+          <label>Notas</label>
+          <textarea [(ngModel)]="editingExercise.notes" name="notes" rows="2" placeholder="Notas adicionales..."></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="actions">
+      <button class="ui button" (click)="closeExerciseModal()">Cancelar</button>
+      <button class="ui primary button" (click)="saveExercise()">
+        <i class="save icon"></i>
+        Guardar Ejercicio
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Vista Edición de Rutina -->
+<div class="content-wrapper" *ngIf="viewMode === 'edit' && currentRoutine">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">
+        Editar: {{ currentRoutine.name }}
+      </h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+      <button class="ui primary button" (click)="saveRoutine()">
+        <i class="save icon"></i>
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Rutina</label>
+        <input type="text" [(ngModel)]="currentRoutine.name" name="name">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentRoutine.description" name="description" rows="3"></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Duración</label>
+          <input type="text" [(ngModel)]="currentRoutine.duration" name="duration" placeholder="Ej: 60 min">
+        </div>
+        <div class="field">
+          <label>Dificultad</label>
+          <select class="ui dropdown" [(ngModel)]="currentRoutine.difficulty" name="difficulty">
+            <option value="Principiante">Principiante</option>
+            <option value="Intermedia">Intermedia</option>
+            <option value="Avanzada">Avanzada</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Ejercicios</h3>
+      <button class="ui button" (click)="openExerciseModal()">
+        <i class="plus icon"></i>
+        Agregar Ejercicio
+      </button>
+    </div>
+    <div class="exercises-list" *ngIf="currentRoutine.exerciseList && currentRoutine.exerciseList.length > 0">
+      <div class="exercise-item" *ngFor="let exercise of currentRoutine.exerciseList; let i = index">
+        <div class="exercise-number">{{ i + 1 }}</div>
+        <div class="exercise-content">
+          <h4>{{ exercise.name }}</h4>
+          <div class="exercise-details">
+            <span *ngIf="exercise.sets"><strong>Series:</strong> {{ exercise.sets }}</span>
+            <span *ngIf="exercise.reps"><strong>Repeticiones:</strong> {{ exercise.reps }}</span>
+            <span><strong>Peso:</strong> {{ exercise.weight || '0kg' }}</span>
+            <span *ngIf="exercise.duration"><strong>Duración:</strong> {{ exercise.duration }}</span>
+          </div>
+          <p class="exercise-notes" *ngIf="exercise.notes">{{ exercise.notes }}</p>
+        </div>
+        <div class="exercise-actions">
+          <button class="ui icon button" (click)="editExercise(exercise); $event.stopPropagation()">
+            <i class="pencil icon"></i>
+          </button>
+          <button class="ui icon button red" (click)="deleteExercise(exercise.id); $event.stopPropagation()">
+            <i class="trash icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!currentRoutine.exerciseList || currentRoutine.exerciseList.length === 0" class="empty-state">
+      <p>No hay ejercicios agregados. Haz clic en "Agregar Ejercicio" para comenzar.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="create-user-container">
+  <div class="ui container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="user plus icon"></i>
+        Crear Usuario
+      </h1>
+      <button class="ui button" routerLink="/">
+        <i class="arrow left icon"></i>
+        Volver al Dashboard
+      </button>
+    </div>
+
+    <div class="ui segment">
+      <form [formGroup]="createUserForm" (ngSubmit)="onSubmit()" class="ui form">
+        <div class="form-grid">
+          <div class="field" [class.error]="createUserForm.get('displayName')?.invalid && createUserForm.get('displayName')?.touched">
+            <label>Nombre Completo</label>
+            <input 
+              type="text" 
+              formControlName="displayName" 
+              placeholder="Nombre del usuario"
+              [class.error]="createUserForm.get('displayName')?.invalid && createUserForm.get('displayName')?.touched">
+            <div *ngIf="createUserForm.get('displayName')?.invalid && createUserForm.get('displayName')?.touched" class="error-message">
+              <span *ngIf="createUserForm.get('displayName')?.errors?.['required']">Nombre es requerido</span>
+              <span *ngIf="createUserForm.get('displayName')?.errors?.['minlength']">Mínimo 3 caracteres</span>
+            </div>
+          </div>
+
+          <div class="field" [class.error]="createUserForm.get('email')?.invalid && createUserForm.get('email')?.touched">
+            <label>Email</label>
+            <div class="ui left icon input">
+              <i class="envelope icon"></i>
+              <input 
+                type="email" 
+                formControlName="email" 
+                placeholder="usuario@email.com"
+                [class.error]="createUserForm.get('email')?.invalid && createUserForm.get('email')?.touched">
+            </div>
+            <div *ngIf="createUserForm.get('email')?.invalid && createUserForm.get('email')?.touched" class="error-message">
+              <span *ngIf="createUserForm.get('email')?.errors?.['required']">Email es requerido</span>
+              <span *ngIf="createUserForm.get('email')?.errors?.['email']">Email inválido</span>
+            </div>
+          </div>
+
+          <div class="field" [class.error]="createUserForm.get('role')?.invalid && createUserForm.get('role')?.touched">
+            <label>Rol</label>
+            <select 
+              formControlName="role" 
+              class="ui dropdown"
+              [class.error]="createUserForm.get('role')?.invalid && createUserForm.get('role')?.touched">
+              <option value="">Seleccione un rol</option>
+              <option *ngFor="let role of roles" [value]="role.value">{{ role.label }}</option>
+            </select>
+            <div *ngIf="createUserForm.get('role')?.invalid && createUserForm.get('role')?.touched" class="error-message">
+              Rol es requerido
+            </div>
+          </div>
+
+          <div class="field" [class.error]="createUserForm.get('password')?.invalid && createUserForm.get('password')?.touched">
+            <label>Contraseña</label>
+            <div class="ui left icon input">
+              <i class="lock icon"></i>
+              <input 
+                type="password" 
+                formControlName="password" 
+                placeholder="••••••••"
+                [class.error]="createUserForm.get('password')?.invalid && createUserForm.get('password')?.touched">
+            </div>
+            <div *ngIf="createUserForm.get('password')?.invalid && createUserForm.get('password')?.touched" class="error-message">
+              <span *ngIf="createUserForm.get('password')?.errors?.['required']">Contraseña es requerida</span>
+              <span *ngIf="createUserForm.get('password')?.errors?.['minlength']">Mínimo 6 caracteres</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div *ngIf="errorMessage" class="ui negative message">
+          <div class="header">Error</div>
+          <p>{{ errorMessage }}</p>
+        </div>
+
+        <div *ngIf="successMessage" class="ui success message">
+          <div class="header">Éxito</div>
+          <p>{{ successMessage }}</p>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            class="ui primary button"
+            [class.loading]="loading"
+            [disabled]="createUserForm.invalid || loading">
+            <i class="user plus icon"></i>
+            Crear Usuario
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

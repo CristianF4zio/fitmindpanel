@@ -1,0 +1,101 @@
+<div class="content-wrapper">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-wrapper">
+        <h1 class="page-title">
+          <i class="dashboard icon"></i>
+          Dashboard
+        </h1>
+        <p class="page-subtitle">Bienvenido al panel de FitMind
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" (click)="goToSection('/users')">
+      <i class="users icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalUsers }}</span>
+        <span class="stat-label">Usuarios</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/routines')">
+      <i class="dumbbell icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalRoutines }}</span>
+        <span class="stat-label">Rutinas</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/recipes')">
+      <i class="utensils icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalRecipes }}</span>
+        <span class="stat-label">Recetas</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/diets')">
+      <i class="apple icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalDiets }}</span>
+        <span class="stat-label">Dietas</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/articles')">
+      <i class="newspaper icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.publishedArticles }}</span>
+        <span class="stat-label">Artículos</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/chats')">
+      <i class="comments icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.unreadChats }}</span>
+        <span class="stat-label">Chats</span>
+      </div>
+    </div>
+
+    <div class="stat-card" (click)="goToSection('/payments')">
+      <i class="credit card icon"></i>
+      <div class="stat-info">
+        <span class="stat-value">${{ stats.monthlyRevenue.toFixed(2) }}</span>
+        <span class="stat-label">Ingresos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actividad Reciente -->
+  <div class="dashboard-grid">
+    <div class="ui segment">
+      <h3 class="section-title">Usuarios Recientes</h3>
+      <div class="recent-list">
+        <div class="recent-item" *ngFor="let user of recentUsers" (click)="goToSection('/users')">
+          <div class="recent-info">
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.role }}</span>
+          </div>
+          <span class="recent-date">{{ user.date }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui segment">
+      <h3 class="section-title">Pagos Recientes</h3>
+      <div class="recent-list">
+        <div class="recent-item" *ngFor="let payment of recentPayments" (click)="goToSection('/payments')">
+          <div class="recent-info">
+            <strong>{{ payment.user }}</strong>
+            <span>${{ payment.amount }}</span>
+          </div>
+          <span class="recent-date">{{ payment.date }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

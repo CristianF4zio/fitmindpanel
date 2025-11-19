@@ -1,0 +1,110 @@
+@import '../users/users.scss';
+
+.page-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--border-light);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+
+    .ui.icon.button {
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0.75rem !important;
+      transition: all 0.2s;
+      align-self: flex-start;
+      margin-top: -0.25rem;
+
+      &:hover {
+        background-color: transparent !important;
+        color: var(--primary);
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+.ui.segment {
+  border-radius: 0.28571429rem !important;
+  padding: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  transition: all 0.2s ease !important;
+  animation: fadeInUp 0.3s ease-out;
+
+  &:hover {
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.25rem;
+
+  .button {
+    padding: 0.5rem;
+      border-radius: 0.28571429rem !important;
+    transition: all 0.2s !important;
+
+    &:hover {
+      opacity: 0.8;
+      transform: scale(1.1);
+    }
+  }
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ui.form {
+  .field {
+    margin-bottom: 1.5rem;
+
+    label {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      display: block;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input,
+    textarea,
+    select {
+      border-radius: 0.28571429rem !important;
+      border: 1px solid var(--border-light) !important;
+      padding: 0.75rem !important;
+      transition: all 0.2s !important;
+
+      &:focus {
+        border-color: var(--primary) !important;
+        box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.08) !important;
+      }
+    }
+  }
+}
+

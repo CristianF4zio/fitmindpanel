@@ -1,0 +1,68 @@
+<!-- Vista Lista de Chats -->
+<div class="content-wrapper" *ngIf="viewMode === 'list'">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-wrapper">
+        <h1 class="page-title">
+          <i class="comments icon"></i>
+          Chats
+        </h1>
+        <p class="page-subtitle">Administra todas las conversaciones</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatData()"
+      [searchable]="true"
+      searchPlaceholder="Buscar por usuario..."
+      [selectable]="false"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<div class="content-wrapper chat-view" *ngIf="viewMode === 'chat' && currentChat">
+  <div class="page-header chat-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ currentChat.userName }}</h1>
+      <span class="chat-timestamp">{{ currentChat.timestamp }}</span>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-messages">
+    <div class="message" *ngFor="let msg of currentChat.messages" [class.user-message]="msg.isUser" [class.staff-message]="!msg.isUser">
+      <div class="message-content">
+        <div class="message-header">
+          <strong>{{ msg.sender }}</strong>
+          <span class="message-time">{{ msg.timestamp }}</span>
+        </div>
+        <div class="message-text">{{ msg.message }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <div class="ui input fluid">
+      <input 
+        type="text" 
+        [(ngModel)]="newMessage" 
+        placeholder="Escribe un mensaje..."
+        (keyup.enter)="sendMessage()">
+    </div>
+    <button class="ui primary button" (click)="sendMessage()">
+      <i class="paper plane icon"></i>
+      Enviar
+    </button>
+  </div>
+</div>

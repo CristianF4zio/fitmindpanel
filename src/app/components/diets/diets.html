@@ -1,0 +1,237 @@
+<!-- Vista Lista de Dietas -->
+<div class="content-wrapper" *ngIf="viewMode === 'list'">
+  <div class="page-header">
+    <div class="header-content">
+      <div class="title-wrapper">
+        <h1 class="page-title">
+          <i class="apple icon"></i>
+          Dietas
+        </h1>
+        <p class="page-subtitle">Administra todas las dietas</p>
+      </div>
+    </div>
+    <button class="ui primary button" (click)="createDiet()">
+      <i class="plus icon"></i>
+      Nueva Dieta
+    </button>
+  </div>
+
+  <div class="ui segment">
+    <app-dynamic-table
+      [columns]="tableColumns"
+      [data]="formatData()"
+      [searchable]="true"
+      searchPlaceholder="Buscar por nombre, tipo..."
+      [selectable]="false"
+      [pageSize]="10"
+      [showPagination]="true"
+      [actions]="tableActions">
+    </app-dynamic-table>
+  </div>
+</div>
+
+<div class="content-wrapper" *ngIf="viewMode === 'detail' && currentDiet">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ currentDiet.name }}</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <div class="diet-info">
+      <p class="diet-description">{{ currentDiet.description }}</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <i class="tags icon"></i>
+          <strong>Tipo:</strong> {{ currentDiet.type }}
+        </div>
+        <div class="info-item">
+          <i class="calendar icon"></i>
+          <strong>Duración:</strong> {{ currentDiet.duration }}
+        </div>
+        <div class="info-item">
+          <i class="fire icon"></i>
+          <strong>Calorías Diarias:</strong> {{ currentDiet.calories }} cal
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Comidas del Día</h3>
+    <ul class="meals-list">
+      <li *ngFor="let meal of currentDiet.meals">
+        <i class="utensils icon"></i>
+        <span>{{ meal }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Restricciones</h3>
+    <ul class="restrictions-list">
+      <li *ngFor="let restriction of currentDiet.restrictions">
+        <i class="exclamation triangle icon"></i>
+        <span>{{ restriction }}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Vista Crear Dieta -->
+<div class="content-wrapper" *ngIf="viewMode === 'create' && currentDiet">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Nueva Dieta</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Cancelar
+      </button>
+      <button class="ui primary button" (click)="saveNewDiet()">
+        <i class="save icon"></i>
+        Guardar Dieta
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Dieta</label>
+        <input type="text" [(ngModel)]="currentDiet.name" name="name" placeholder="Ej: Dieta Mediterránea">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentDiet.description" name="description" rows="3" placeholder="Describe la dieta..."></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Tipo</label>
+          <input type="text" [(ngModel)]="currentDiet.type" name="type" placeholder="Ej: Balanceada">
+        </div>
+        <div class="field">
+          <label>Duración</label>
+          <input type="text" [(ngModel)]="currentDiet.duration" name="duration" placeholder="Ej: 30 días">
+        </div>
+      </div>
+      <div class="field">
+        <label>Calorías Diarias</label>
+        <input type="number" [(ngModel)]="currentDiet.calories" name="calories" placeholder="0" min="0">
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Comidas del Día</h3>
+    </div>
+    <div class="add-item-form">
+      <div class="ui action input">
+        <input type="text" [(ngModel)]="newMeal" placeholder="Agregar comida..." (keyup.enter)="addMeal()">
+      </div>
+    </div>
+    <ul class="meals-list" *ngIf="currentDiet.meals && currentDiet.meals.length > 0">
+      <li *ngFor="let meal of currentDiet.meals; let i = index">
+        <i class="utensils icon"></i>
+        <span>{{ meal }}</span>
+        <button type="button" class="ui icon button red" (click)="removeMeal(i)">
+          <i class="trash icon"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <div class="section-header">
+      <h3 class="section-title">Restricciones</h3>
+    </div>
+    <div class="add-item-form">
+      <div class="ui action input">
+        <input type="text" [(ngModel)]="newRestriction" placeholder="Agregar restricción..." (keyup.enter)="addRestriction()">
+      </div>
+    </div>
+    <ul class="restrictions-list" *ngIf="currentDiet.restrictions && currentDiet.restrictions.length > 0">
+      <li *ngFor="let restriction of currentDiet.restrictions; let i = index">
+        <i class="exclamation triangle icon"></i>
+        <span>{{ restriction }}</span>
+        <button type="button" class="ui icon button red" (click)="removeRestriction(i)">
+          <i class="trash icon"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Vista Edición de Dieta -->
+<div class="content-wrapper" *ngIf="viewMode === 'edit' && currentDiet">
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Editar: {{ currentDiet.name }}</h1>
+    </div>
+    <div class="header-actions">
+      <button class="ui button" (click)="backToList()">
+        <i class="times icon"></i>
+        Volver
+      </button>
+      <button class="ui primary button" (click)="saveDiet()">
+        <i class="save icon"></i>
+        Guardar Cambios
+      </button>
+    </div>
+  </div>
+
+  <div class="ui segment">
+    <form class="ui form">
+      <div class="field">
+        <label>Nombre de la Dieta</label>
+        <input type="text" [(ngModel)]="currentDiet.name" name="name">
+      </div>
+      <div class="field">
+        <label>Descripción</label>
+        <textarea [(ngModel)]="currentDiet.description" name="description" rows="3"></textarea>
+      </div>
+      <div class="two fields">
+        <div class="field">
+          <label>Tipo</label>
+          <input type="text" [(ngModel)]="currentDiet.type" name="type">
+        </div>
+        <div class="field">
+          <label>Duración</label>
+          <input type="text" [(ngModel)]="currentDiet.duration" name="duration" placeholder="Ej: 30 días">
+        </div>
+      </div>
+      <div class="field">
+        <label>Calorías Diarias</label>
+        <input type="number" [(ngModel)]="currentDiet.calories" name="calories">
+      </div>
+    </form>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Comidas del Día</h3>
+    <ul class="meals-list">
+      <li *ngFor="let meal of currentDiet.meals">
+        <i class="utensils icon"></i>
+        <span>{{ meal }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ui segment">
+    <h3 class="section-title">Restricciones</h3>
+    <ul class="restrictions-list">
+      <li *ngFor="let restriction of currentDiet.restrictions">
+        <i class="exclamation triangle icon"></i>
+        <span>{{ restriction }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

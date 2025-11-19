@@ -1,0 +1,20 @@
+<app-modal></app-modal>
+
+<router-outlet *ngIf="!showSidebar"></router-outlet>
+
+<div class="app-container" *ngIf="showSidebar">
+  <!-- Botón hamburguesa para móvil -->
+  <button class="mobile-menu-btn" (click)="toggleMobileMenu()" *ngIf="showSidebar">
+    <i class="bars icon"></i>
+  </button>
+  
+  <!-- Overlay para cerrar el menú en móvil -->
+  <div class="mobile-overlay" *ngIf="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+  
+  <!-- Sidebar -->
+  <app-sidebar [isMobileOpen]="mobileMenuOpen" (closeMenu)="closeMobileMenu()"></app-sidebar>
+  
+  <div class="main-content" [class.mobile-pushed]="mobileMenuOpen">
+    <router-outlet></router-outlet>
+  </div>
+</div>

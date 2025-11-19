@@ -1,0 +1,20 @@
+<div class="modal-overlay" *ngIf="showModal && modalConfig" (click)="closeModal()">
+  <div class="ui modal active" (click)="$event.stopPropagation()">
+    <div class="header" [ngClass]="getHeaderClass()">
+      <i class="icon" [ngClass]="getIconClass()"></i>
+      {{ modalConfig.title }}
+    </div>
+    <div class="content">
+      <p>{{ modalConfig.message }}</p>
+    </div>
+    <div class="actions">
+      <button class="ui button" *ngIf="modalConfig.showCancel" (click)="cancel()">
+        {{ modalConfig.cancelText || 'Cancelar' }}
+      </button>
+      <button class="ui primary button" (click)="confirm()">
+        {{ modalConfig.confirmText || 'Aceptar' }}
+      </button>
+    </div>
+  </div>
+</div>
+

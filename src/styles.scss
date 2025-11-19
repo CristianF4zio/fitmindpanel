@@ -1,0 +1,366 @@
+/* Importar Fomantic UI */
+@import '~fomantic-ui/dist/semantic.css';
+
+/* Estilos globales */
+body {
+  margin: 0;
+  font-family: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  background-color: #f8f9fa;
+  color: #1a1a1a;
+}
+
+/* Colores profesionales - Tema claro con negro */
+:root {
+  --primary: #1a1a1a; /* Negro profesional - color principal */
+  --primary-hover: #000000;
+  --primary-light: #333333;
+  
+  --secondary: #666666; /* Gris medio - texto secundario */
+  --success: #48bb78; /* Verde mate suave */
+  --warning: #ed8936; /* Naranja mate */
+  --error: #f56565; /* Rojo mate */
+  --info: #4299e1; /* Azul mate */
+  
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7fafc;
+  --bg-tertiary: #edf2f7;
+  
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e0;
+  --border-dark: #a0aec0;
+  
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05);
+  --shadow-md: 0 2px 4px rgba(26, 26, 26, 0.06);
+  --shadow-lg: 0 4px 6px rgba(26, 26, 26, 0.07);
+}
+
+/* Botones primarios - Estilo mate y profesional */
+.ui.primary.button {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  border-radius: 0.28571429rem !important;
+  font-weight: 500 !important;
+  padding: 0.75rem 1.5rem !important;
+  transition: all 0.2s ease !important;
+  box-shadow: var(--shadow-sm) !important;
+
+  &:hover {
+    background-color: var(--primary-hover) !important;
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm) !important;
+  }
+}
+
+/* Cards y segments - Blanco limpio */
+.ui.card {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.ui.segment {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-radius: 0.28571429rem !important;
+  padding: 1.75rem !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Tablas - Profesionales y limpias */
+.ui.table {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.ui.table thead th {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--border-medium) !important;
+}
+
+.ui.table tbody tr {
+  border-color: var(--border-light) !important;
+}
+
+/* Inputs - Estilo limpio */
+.ui.input {
+  position: relative;
+
+  input {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 0.28571429rem !important;
+    transition: all 0.2s ease !important;
+  }
+
+  input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.08) !important;
+    outline: none !important;
+    transform: scale(1.01);
+  }
+
+  .icon {
+    position: absolute !important;
+    pointer-events: none !important;
+    z-index: 10 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+  }
+}
+
+/* Dropdowns y selects */
+.ui.dropdown {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: 0.28571429rem !important;
+}
+
+.ui.dropdown .menu {
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-radius: 0.28571429rem !important;
+}
+
+.ui.dropdown .menu .item {
+  color: var(--text-primary) !important;
+}
+
+.ui.dropdown .menu .item:hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+select {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+select:focus {
+  border-color: var(--primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(26, 26, 26, 0.08) !important;
+}
+
+/* Botones secundarios */
+.ui.button:not(.primary):not(.red):not(.orange):not(.green) {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: 0.28571429rem !important;
+  font-weight: 500 !important;
+  padding: 0.75rem 1.25rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.ui.button:not(.primary):not(.red):not(.orange):not(.green):hover {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-medium) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Labels y badges */
+.ui.label {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.ui.label.blue {
+  background-color: rgba(33, 133, 208, 0.1) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.ui.label.red {
+  background-color: rgba(219, 40, 40, 0.1) !important;
+  color: var(--error) !important;
+  border-color: var(--error) !important;
+}
+
+.ui.label.orange {
+  background-color: rgba(242, 113, 28, 0.1) !important;
+  color: #f2711c !important;
+  border-color: #f2711c !important;
+}
+
+.ui.label.green {
+  background-color: rgba(33, 186, 69, 0.1) !important;
+  color: var(--success) !important;
+  border-color: var(--success) !important;
+}
+
+/* Mensajes */
+.ui.message {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+}
+
+.ui.message.success {
+  background-color: rgba(72, 187, 120, 0.08) !important;
+  border-color: rgba(72, 187, 120, 0.3) !important;
+  color: #2f855a !important;
+}
+
+.ui.message.error,
+.ui.message.negative {
+  background-color: rgba(245, 101, 101, 0.08) !important;
+  border-color: rgba(245, 101, 101, 0.3) !important;
+  color: #c53030 !important;
+}
+
+.ui.message.warning {
+  background-color: rgba(237, 137, 54, 0.08) !important;
+  border-color: rgba(237, 137, 54, 0.3) !important;
+  color: #c05621 !important;
+}
+
+.ui.message.info {
+  background-color: rgba(0, 181, 173, 0.1) !important;
+  border-color: var(--info) !important;
+  color: var(--info) !important;
+}
+
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .ui.segment {
+    padding: 1.25rem !important;
+  }
+
+  .ui.card {
+    margin: 0.5rem !important;
+  }
+
+  .ui.button {
+    padding: 0.625rem 1rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  .ui.primary.button {
+    padding: 0.625rem 1.25rem !important;
+  }
+
+  .ui.table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ui.form .field {
+    margin-bottom: 1rem;
+  }
+
+  .ui.form .two.fields,
+  .ui.form .three.fields,
+  .ui.form .four.fields {
+    flex-direction: column !important;
+  }
+
+  .ui.form .two.fields > .field,
+  .ui.form .three.fields > .field,
+  .ui.form .four.fields > .field {
+    width: 100% !important;
+  }
+
+  .ui.input input {
+    font-size: 16px !important;
+  }
+
+  .ui.modal {
+    width: 95% !important;
+    margin: 1rem auto !important;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .ui.modal > .content {
+    padding: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  h3 {
+    font-size: 1.125rem !important;
+  }
+
+  .ui.segment {
+    padding: 1rem !important;
+  }
+
+  .ui.button {
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .ui.modal {
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    max-height: 100vh;
+    height: 100vh;
+  }
+
+  .stats-grid,
+  .dashboard-grid,
+  .routines-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .page-header {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    align-items: flex-start !important;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+
+  .header-actions .ui.button {
+    flex: 1;
+    min-width: calc(50% - 0.25rem);
+  }
+}
